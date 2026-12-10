@@ -7,11 +7,12 @@ import (
 )
 
 func NewRouter() *gin.Engine {
-	r := gin.Default()
-	if err := r.SetTrustedProxies(nil); err != nil {
+	router := gin.Default()
+	if err := router.SetTrustedProxies(nil); err != nil {
 		panic(err)
 	}
-	collectionRouter := r.Group("/collection")
+	collectionRouter := router.Group("/collection")
 	collectionRouter.GET("/list", handler.CollectionList)
-	return r
+	collectionRouter.GET("/info", handler.CollectionInfo)
+	return router
 }

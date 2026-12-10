@@ -22,6 +22,21 @@ func GetCollectionList(req dto.CollectionListReq) (resp dto.CollectionListResp, 
 		return resp, err
 	}
 	resp.Total = int64(len(collections))
-	resp.Collections = collections
+	collectionsVo := make([]dto.CollectionVo, len(collections))
+	for i, v := range collections {
+		collectionsVo[i] = dto.ConvertCollection(v)
+	}
+	resp.Collections = collectionsVo
 	return resp, nil
+}
+
+func GetGoodsInfo(goods uint64) (vo dto.CollectionVo, err error) {
+	var collection model.Collection
+	collection.ID = uint64(goods)
+	err = database.DB.First(&collection).Error
+	if err != nil {
+		return vo, err
+	}
+	vo = dto.ConvertCollection(collection)
+	return
 }

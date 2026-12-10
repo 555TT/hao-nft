@@ -6,6 +6,15 @@ import (
 	"github.com/shopspring/decimal"
 )
 
+type CollectionState string
+
+// 藏品状态枚举
+const (
+	CollectionStateInit    CollectionState = "INIT"
+	CollectionStateSucceed CollectionState = "SUCCEED"
+	CollectionStateRemoved CollectionState = "REMOVED"
+)
+
 // Collection 藏品model
 type Collection struct {
 	ID                uint64          `gorm:"column:id;primaryKey;autoIncrement" json:"id"`
@@ -19,7 +28,7 @@ type Collection struct {
 	Identifier        string          `gorm:"column:identifier;type:varchar(128)" json:"identifier"`
 	OccupiedInventory uint64          `gorm:"column:occupied_inventory;type:bigint" json:"occupied_inventory"`
 	Frozen_inventory  uint64          `gorm:"column:frozen_inventory;type:bigint" json:"frozen_inventory"`
-	State             string          `gorm:"column:state;type:varchar(128)" json:"state"`
+	State             CollectionState `gorm:"column:state;type:varchar(128)" json:"state"`
 	SaleTime          time.Time       `gorm:"column:sale_time;type:datetime" json:"sale_time"`             // 藏品发售时间
 	SyncChainTime     time.Time       `gorm:"column:sync_chain_time;type:datetime" json:"sync_chain_time"` // 藏品上链时间
 	BookStartTime     time.Time       `gorm:"column:book_start_time;type:datetime" json:"book_start_time"` // 预约开始时间
@@ -30,4 +39,8 @@ type Collection struct {
 	Version           uint32          `gorm:"column:version;type:int" json:"version"` // 修改版本
 	CreatedAt         time.Time       `gorm:"column:created_at;autoCreateTime" json:"created_at"`
 	UpdatedAt         time.Time       `gorm:"column:updated_at;autoUpdateTime" json:"updated_at"`
+}
+
+func (Collection) TableName() string {
+	return "collection"
 }
