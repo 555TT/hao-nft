@@ -1,26 +1,35 @@
 package handler
 
 import (
-	"hao-nft-goods/internal/dto"
-	"hao-nft-goods/internal/pkg/response"
 	"hao-nft-goods/internal/service"
+	"hao-nft-goods/pkg/response"
 	"strconv"
 
 	"github.com/gin-gonic/gin"
 )
 
 func CollectionList(c *gin.Context) {
-	var req dto.CollectionListReq
+	var req CollectionListReq
 	if err := c.ShouldBind(&req); err != nil {
 		response.Error(c, response.CodeInvalidParam, err.Error())
 		return
 	}
-	serviceResp, err := service.GetCollectionList(req)
+	collections, err := service.GetCollectionList(req.State, req.Keyword, req.PageNum, req.PageSize)
 	if err != nil {
 		response.Error(c, response.CodeError, err.Error())
 		return
 	}
-	response.Success(c, serviceResp)
+	collectionVos := make([]CollectionVo, len(collections))
+	for i, v := range collections {
+		collectionVos[i] = ConvertCollection(v)
+	}
+
+	response.Success(c, CollectionListResp{
+		Total:       len(collectionVos),
+		PageSize:    req.PageSize,
+		PageNum:     req.PageNum,
+		Collections: collectionVos,
+	})
 }
 
 func CollectionInfo(c *gin.Context) {
@@ -34,10 +43,10 @@ func CollectionInfo(c *gin.Context) {
 		response.Error(c, response.CodeInvalidParam, err.Error())
 		return
 	}
-	collction, err := service.GetGoodsInfo(id)
+	collection, err := service.GetGoodsInfo(id)
 	if err != nil {
 		response.Error(c, response.CodeInternalErr, err.Error())
 		return
 	}
-	response.Success(c, collction)
+	response.Success(c, ConvertCollection(collection))
 }

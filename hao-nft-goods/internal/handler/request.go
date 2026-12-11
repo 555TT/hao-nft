@@ -1,4 +1,4 @@
-package dto
+package handler
 
 import "hao-nft-goods/internal/model"
 

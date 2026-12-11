@@ -1,4 +1,4 @@
-package dto
+package handler
 
 import (
 	"hao-nft-goods/internal/model"
@@ -8,7 +8,7 @@ import (
 )
 
 type CollectionListResp struct {
-	Total       int64          `json:"total"`
+	Total       int            `json:"total"`
 	PageSize    int            `json:"pageSize"`
 	PageNum     int            `json:"pageNum"`
 	Collections []CollectionVo `json:"collections"`
