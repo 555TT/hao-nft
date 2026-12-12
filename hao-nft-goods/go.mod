@@ -1,6 +1,6 @@
 module hao-nft-goods
 
-go 1.27.2
+go 1.27.4
 
 require (
 	github.com/gin-gonic/gin v1.12.0
@@ -9,7 +9,10 @@ require (
 	go.yaml.in/yaml/v3 v3.0.6
 	gorm.io/driver/mysql v1.6.0
 	gorm.io/gorm v1.31.2
+	hao-nft-common v0.0.0
 )
+
+replace hao-nft-common => ../hao-nft-common
 
 require (
 	filippo.io/edwards25519 v1.2.0 // indirect
