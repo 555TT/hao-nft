@@ -6,13 +6,13 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func NewRouter() *gin.Engine {
-	router := gin.Default()
-	if err := router.SetTrustedProxies(nil); err != nil {
+func NewServer() *gin.Engine {
+	server := gin.Default()
+	if err := server.SetTrustedProxies(nil); err != nil {
 		panic(err)
 	}
-	collectionRouter := router.Group("/collection")
+	collectionRouter := server.Group("/collection")
 	collectionRouter.GET("/list", handler.CollectionList)
 	collectionRouter.GET("/info", handler.CollectionInfo)
-	return router
+	return server
 }

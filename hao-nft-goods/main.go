@@ -11,7 +11,7 @@ func main() {
 		panic(err)
 	}
 	database.DB.AutoMigrate(&model.Collection{})
-	if err := app.NewRouter().Run(":8080"); err != nil {
+	if err := app.NewServer().Run(":8080"); err != nil {
 		panic(err)
 	}
 }
