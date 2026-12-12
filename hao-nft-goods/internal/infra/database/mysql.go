@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"time"
 
-	"hao-nft-goods/internal/config"
+	"hao-nft-goods/conf"
 
 	driver "github.com/go-sql-driver/mysql"
 	"gorm.io/driver/mysql"
@@ -15,7 +15,7 @@ import (
 var DB *gorm.DB
 
 func NewMySQL(path string) error {
-	cfg, err := config.Load(path)
+	cfg, err := conf.Load(path)
 	if err != nil {
 		return err
 	}
