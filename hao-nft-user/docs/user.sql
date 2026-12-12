@@ -1,0 +1,20 @@
+CREATE TABLE `users` (
+    `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '用户ID（自增主键）',
+    `nick_name` varchar(64) DEFAULT NULL COMMENT '用户昵称',
+    `password_hash` varchar(255) DEFAULT NULL COMMENT '加密后的密码',
+    `telephone` varchar(20) DEFAULT NULL COMMENT '手机号码',
+    `state` varchar(16) NOT NULL DEFAULT 'ACTIVE' COMMENT '用户状态（ACTIVE，FROZEN）',
+    `invite_code` varchar(32) DEFAULT NULL COMMENT '邀请码',
+    `inviter_id` bigint unsigned DEFAULT NULL COMMENT '邀请人用户ID',
+    `profile_photo_url` varchar(255) DEFAULT NULL COMMENT '用户头像URL',
+    `block_chain_url` varchar(255) DEFAULT NULL COMMENT '区块链地址',
+    `block_chain_platform` varchar(32) DEFAULT NULL COMMENT '区块链平台',
+    `real_name` varchar(255) DEFAULT NULL COMMENT '真实姓名',
+    `id_card_no` varchar(32) DEFAULT NULL COMMENT '身份证no',
+    `user_role` varchar(16) DEFAULT NULL COMMENT '用户角色',
+    `deleted` bigint unsigned NOT NULL DEFAULT 0 COMMENT '是否逻辑删除，0为未删除，非0为已删除',
+    `lock_version` int unsigned NOT NULL DEFAULT 0 COMMENT '乐观锁版本号',
+    `created_at` datetime NOT NULL COMMENT '创建时间',
+    `updated_at` datetime NOT NULL COMMENT '最后更新时间',
+    PRIMARY KEY (`id`)
+) ENGINE = InnoDB  DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '用户信息表';
