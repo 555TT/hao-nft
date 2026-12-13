@@ -1,8 +1,6 @@
 package database
 
 import (
-	"net"
-	"strconv"
 	"time"
 
 	driver "github.com/go-sql-driver/mysql"
@@ -13,7 +11,7 @@ import (
 var DB *gorm.DB
 
 func NewMySQL(path string) error {
-	cfg, err := Load(path)
+	cfg, err := load(path)
 	if err != nil {
 		return err
 	}
@@ -21,7 +19,7 @@ func NewMySQL(path string) error {
 	dsn.User = cfg.MySQL.Username
 	dsn.Passwd = cfg.MySQL.Password
 	dsn.Net = "tcp"
-	dsn.Addr = net.JoinHostPort(cfg.MySQL.Host, strconv.Itoa(cfg.MySQL.Port))
+	dsn.Addr = cfg.MySQL.Addr
 	dsn.DBName = cfg.MySQL.Database
 	dsn.ParseTime = true // 解析mysql的时间类型为time.Time
 	dsn.Loc = time.Local // 设置时区为本地时区
