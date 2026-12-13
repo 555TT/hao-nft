@@ -1,6 +1,6 @@
 package main
 
-import "hao-nft-user/internal/infra/database"
+import "hao-nft-common/database"
 
 func main() {
 	err := database.NewMySQL("./conf/conf.yaml")
