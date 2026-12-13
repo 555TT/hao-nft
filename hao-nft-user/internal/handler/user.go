@@ -1,7 +1,11 @@
 package handler
 
-import "github.com/gin-gonic/gin"
+import (
+	"hao-nft-common/database"
 
-func RegisterUserRoutes(*gin.Context) {
+	"github.com/gin-gonic/gin"
+)
 
+func RegisterUserRoutes(c *gin.Context) {
+	database.RDB.Set(c, "test-key", "test-value-whr", 0)
 }

@@ -1,10 +1,21 @@
 package main
 
-import "hao-nft-common/database"
+import (
+	"hao-nft-common/database"
+	"hao-nft-user/internal/app"
+)
 
 func main() {
 	err := database.NewMySQL("./conf/conf.yaml")
 	if err != nil {
 		panic("db启动失败")
+	}
+	err = database.NewRedis("./conf/conf.yaml")
+	if err != nil {
+		panic("redis启动失败")
+	}
+	err = app.NewServer().Run(":8080")
+	if err != nil {
+		panic("服务启动失败")
 	}
 }

@@ -1,6 +1,10 @@
 package app
 
-import "github.com/gin-gonic/gin"
+import (
+	"hao-nft-user/internal/handler"
+
+	"github.com/gin-gonic/gin"
+)
 
 func NewServer() *gin.Engine {
 	server := gin.Default()
@@ -8,7 +12,7 @@ func NewServer() *gin.Engine {
 		panic(err)
 	}
 	userRouter := server.Group("/user")
-	userRouter.POST("register")
+	userRouter.POST("register", handler.RegisterUserRoutes)
 	userRouter.GET("login")
 	return server
 }
