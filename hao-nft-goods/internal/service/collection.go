@@ -1,7 +1,7 @@
 package service
 
 import (
-	"hao-nft-goods/internal/infra/database"
+	"hao-nft-common/database"
 	"hao-nft-goods/internal/model"
 )
 

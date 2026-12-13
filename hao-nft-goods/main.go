@@ -1,8 +1,8 @@
 package main
 
 import (
+	"hao-nft-common/database"
 	"hao-nft-goods/internal/app"
-	"hao-nft-goods/internal/infra/database"
 	"hao-nft-goods/internal/model"
 )
 
