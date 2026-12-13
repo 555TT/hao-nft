@@ -10,6 +10,8 @@ require (
 	gorm.io/gorm v1.31.2
 )
 
+replace hao-nft-common => ../hao-nft-common
+
 require (
 	filippo.io/edwards25519 v1.2.0 // indirect
 	github.com/bytedance/gopkg v0.1.3 // indirect

@@ -18,3 +18,34 @@ CREATE TABLE `users` (
     `updated_at` datetime NOT NULL COMMENT '最后更新时间',
     PRIMARY KEY (`id`)
 ) ENGINE = InnoDB  DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '用户信息表';
+
+INSERT INTO `users` (
+    `id`, `nick_name`, `password_hash`, `telephone`, `state`, `invite_code`,
+    `inviter_id`, `profile_photo_url`, `block_chain_url`, `block_chain_platform`,
+    `real_name`, `id_card_no`, `user_role`, `deleted`, `lock_version`,
+    `created_at`, `updated_at`
+) VALUES
+    (1001, '测试用户001', NULL, '13800001001', 'ACTIVE', 'TEST1001',
+     NULL, 'https://example.com/avatar/1001.png', '0x1111111111111111111111111111111111111111', 'Ethereum',
+     NULL, NULL, 'ADMIN', 0, 0, '2026-01-01 09:00:00', '2026-01-01 09:00:00'),
+    (1002, '测试用户002', NULL, '13800001002', 'ACTIVE', 'TEST1002',
+     1001, 'https://example.com/avatar/1002.png', '0x2222222222222222222222222222222222222222', 'Ethereum',
+     NULL, NULL, 'USER', 0, 0, '2026-01-02 10:15:00', '2026-01-02 10:15:00'),
+    (1003, '测试用户003', NULL, '13800001003', 'FROZEN', 'TEST1003',
+     1001, 'https://example.com/avatar/1003.png', NULL, NULL,
+     NULL, NULL, 'USER', 0, 1, '2026-01-03 11:30:00', '2026-02-01 08:00:00'),
+    (1004, '测试用户004', NULL, '13800001004', 'ACTIVE', 'TEST1004',
+     1002, 'https://example.com/avatar/1004.png', '0x4444444444444444444444444444444444444444', 'Polygon',
+     NULL, NULL, 'USER', 0, 0, '2026-01-04 12:45:00', '2026-01-04 12:45:00'),
+    (1005, '测试用户005', NULL, '13800001005', 'ACTIVE', 'TEST1005',
+     1002, NULL, NULL, NULL,
+     NULL, NULL, 'USER', 0, 0, '2026-01-05 14:00:00', '2026-01-05 14:00:00'),
+    (1006, '测试用户006', NULL, '13800001006', 'ACTIVE', 'TEST1006',
+     1004, 'https://example.com/avatar/1006.png', '0x6666666666666666666666666666666666666666', 'Ethereum',
+     NULL, NULL, 'USER', 0, 2, '2026-01-06 15:20:00', '2026-03-10 09:30:00'),
+    (1007, '测试用户007', NULL, '13800001007', 'ACTIVE', 'TEST1007',
+     1004, 'https://example.com/avatar/1007.png', NULL, NULL,
+     NULL, NULL, 'USER', 0, 0, '2026-01-07 16:40:00', '2026-01-07 16:40:00'),
+    (1008, '测试用户008', NULL, '13800001008', 'ACTIVE', 'TEST1008',
+     1001, 'https://example.com/avatar/1008.png', '0x8888888888888888888888888888888888888888', 'Polygon',
+     NULL, NULL, 'USER', 0, 0, '2026-01-08 18:00:00', '2026-01-08 18:00:00');
