@@ -2,12 +2,21 @@ package model
 
 import "time"
 
+// 用户状态枚举
+type UserState string
+
+const (
+	UserStateActive UserState = "ACTIVE"
+	UserStateFrozen UserState = "FROZEN"
+	UserStateINIT   UserState = "INIT"
+)
+
 type User struct {
 	ID                 uint64    `gorm:"primaryKey;autoIncrement" json:"id"`                                          // 用户ID（自增主键）
 	NickName           string    `gorm:"column:nick_name;type:varchar(64)" json:"nickName"`                           // 用户昵称
 	PasswordHash       string    `gorm:"column:password_hash;type:varchar(255)" json:"passwordHash"`                  // 加密后的密码
 	Telephone          string    `gorm:"column:telephone;type:varchar(20)" json:"telephone"`                          // 手机号码
-	State              string    `gorm:"column:state;type:varchar(16);not null;default:ACTIVE" json:"state"`          // 用户状态（ACTIVE，FROZEN）
+	State              UserState `gorm:"column:state;type:varchar(16);not null;default:ACTIVE" json:"state"`          // 用户状态（ACTIVE，FROZEN）
 	InviteCode         string    `gorm:"column:invite_code;type:varchar(32)" json:"inviteCode"`                       // 邀请码
 	InviterID          uint64    `gorm:"column:inviter_id;type:bigint unsigned" json:"inviterId"`                     // 邀请人用户ID
 	ProfilePhotoURL    string    `gorm:"column:profile_photo_url;type:varchar(255)" json:"profilePhotoUrl"`           // 用户头像URL
