@@ -6,9 +6,9 @@ import "time"
 type UserState string
 
 const (
-	UserStateActive UserState = "ACTIVE"
-	UserStateFrozen UserState = "FROZEN"
-	UserStateINIT   UserState = "INIT"
+	UserStateActive UserState = "ACTIVE" // 正常
+	UserStateFrozen UserState = "FROZEN" // 风控，被冻结
+	UserStateINIT   UserState = "INIT"   // 未实名认证
 )
 
 type User struct {

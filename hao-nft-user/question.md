@@ -1,0 +1,1 @@
+1. golang中为什么用errors.Is判断，而不是err == gorm.ErrRecordNotFound

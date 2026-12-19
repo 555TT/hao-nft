@@ -2,18 +2,82 @@ package handler
 
 import (
 	"crypto/rand"
+	"errors"
+	"fmt"
 	"hao-nft-common/database"
 	"hao-nft-user/internal/api"
+	"hao-nft-user/internal/model"
 	"math/big"
 	"time"
 
 	"hao-nft-common/response"
 
 	"github.com/gin-gonic/gin"
+	"github.com/redis/go-redis/v9"
+	"golang.org/x/crypto/bcrypt"
+	"gorm.io/gorm"
 )
 
+const captchaKey string = "user:captcha:"
+
+type RegisterRequest struct {
+	Telephone string `json:"telephone" form:"telephone" binding:"required"`
+	Captcha   string `json:"captcha" form:"captcha" binding:"required"`
+	Password  string `json:"password" form:"password" binding:"required"`
+}
+
 func RegisterUserRoutes(c *gin.Context) {
-	database.RDB.Set(c, "test-key", "test-value-whr", 0)
+	var req RegisterRequest
+	err := c.ShouldBind(&req)
+	if err != nil {
+		response.Error(c, response.CodeInvalidParam, err.Error())
+		return
+	}
+	fmt.Printf("RegisterUserRoutes req: %+v\n", req)
+	// 校验手机验证码
+	captcha, err := database.RDB.Get(c, captchaKey+req.Telephone).Result()
+	if err == redis.Nil {
+		response.Error(c, response.CodeInvalidParam, "Captcha expired or not found")
+		return
+	} else if err != nil {
+		response.Error(c, response.CodeInternalErr, err.Error())
+		return
+	}
+	if captcha != req.Captcha {
+		response.Error(c, response.CodeInvalidParam, "Invalid captcha")
+		return
+	}
+	_, err = database.RDB.Del(c, captchaKey+req.Telephone).Result() // 删除验证码
+	if err != nil {
+		response.Error(c, response.CodeInternalErr, err.Error())
+		return
+	}
+	_, err = gorm.G[model.User](database.DB).Where("telephone = ?", req.Telephone).First(c)
+	// 检查用户是否已存在
+	if err == nil { // First、Take、Last 方法在没有找到记录时会返回 gorm.ErrRecordNotFound 错误
+		response.Error(c, response.CodeInvalidParam, "User already exists")
+		return
+	}
+	if !errors.Is(err, gorm.ErrRecordNotFound) {
+		response.Error(c, response.CodeInternalErr, err.Error())
+		return
+	}
+	// 密码加密
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
+	if err != nil {
+		response.Error(c, response.CodeInternalErr, err.Error())
+		return
+	}
+	err = gorm.G[model.User](database.DB).Create(c, &model.User{
+		Telephone:    req.Telephone,
+		PasswordHash: string(hashedPassword),
+		State:        model.UserStateINIT, // 设置初始状态为未实名认证
+	})
+	if err != nil {
+		response.Error(c, response.CodeInternalErr, err.Error())
+		return
+	}
+	response.Success(c, nil)
 
 }
 func SendCaptcha(c *gin.Context) {
@@ -29,7 +93,7 @@ func SendCaptcha(c *gin.Context) {
 		return
 	}
 	// 将验证码存储在Redis中，设置过期时间为5分钟
-	database.RDB.Set(c, "captcha", captcha.String(), time.Duration(5*time.Minute))
+	database.RDB.Set(c, captchaKey+telephone, captcha.String(), time.Duration(5*time.Minute))
 	// 发送验证码到用户的手机号码
 	err = api.SendSms(c, telephone, captcha.String())
 	if err != nil {

@@ -12,8 +12,8 @@ func NewServer() *gin.Engine {
 		panic(err)
 	}
 	userRouter := server.Group("/user")
-	userRouter.GET("sendcaptcha", handler.SendCaptcha)
-	userRouter.POST("register", handler.RegisterUserRoutes)
+	userRouter.GET("sendcaptcha", handler.SendCaptcha)      // 发送验证码
+	userRouter.POST("register", handler.RegisterUserRoutes) // 用户注册
 	userRouter.GET("login")
 	return server
 }
