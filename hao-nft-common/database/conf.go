@@ -2,7 +2,6 @@ package database
 
 import (
 	"os"
-	"time"
 
 	"go.yaml.in/yaml/v3"
 )
@@ -20,12 +19,12 @@ type mySQLConfig struct {
 }
 
 type redisConfig struct {
-	Addr         string        `yaml:"addr"`
-	Password     string        `yaml:"password"`
-	DB           int           `yaml:"db"`
-	DialTimeout  time.Duration `yaml:"dialTimeout"`
-	ReadTimeout  time.Duration `yaml:"readTimeout"`
-	WriteTimeout time.Duration `yaml:"writeTimeout"`
+	Addr         string `yaml:"addr"`
+	Password     string `yaml:"password"`
+	DB           int    `yaml:"db"`
+	DialTimeout  int64  `yaml:"dialTimeout"`
+	ReadTimeout  int64  `yaml:"readTimeout"`
+	WriteTimeout int64  `yaml:"writeTimeout"`
 }
 
 func load(path string) (*config, error) {

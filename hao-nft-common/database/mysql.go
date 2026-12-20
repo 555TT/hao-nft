@@ -25,7 +25,7 @@ func NewMySQL(path string) error {
 	dsn.Loc = time.Local // 设置时区为本地时区
 	dsn.Params = map[string]string{"charset": "utf8mb4"}
 
-	DB, err = gorm.Open(mysql.Open(dsn.FormatDSN()), &gorm.Config{})
+	DB, err = gorm.Open(mysql.Open(dsn.FormatDSN()), &gorm.Config{}) // 自动ping一次
 	if err != nil {
 		return err
 	}
