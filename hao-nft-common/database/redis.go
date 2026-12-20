@@ -1,6 +1,8 @@
 package database
 
 import (
+	"time"
+
 	"github.com/redis/go-redis/v9"
 )
 
@@ -15,9 +17,9 @@ func NewRedis(path string) error {
 		Addr:         cfg.Redis.Addr,
 		Password:     cfg.Redis.Password,
 		DB:           cfg.Redis.DB,
-		DialTimeout:  cfg.Redis.DialTimeout,
-		ReadTimeout:  cfg.Redis.ReadTimeout,
-		WriteTimeout: cfg.Redis.WriteTimeout,
+		DialTimeout:  time.Duration(cfg.Redis.DialTimeout) * time.Millisecond,
+		ReadTimeout:  time.Duration(cfg.Redis.ReadTimeout) * time.Millisecond,
+		WriteTimeout: time.Duration(cfg.Redis.WriteTimeout) * time.Millisecond,
 	})
 	return nil
 }
