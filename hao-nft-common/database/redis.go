@@ -1,6 +1,7 @@
 package database
 
 import (
+	"context"
 	"time"
 
 	"github.com/redis/go-redis/v9"
@@ -21,5 +22,9 @@ func NewRedis(path string) error {
 		ReadTimeout:  time.Duration(cfg.Redis.ReadTimeout) * time.Millisecond,
 		WriteTimeout: time.Duration(cfg.Redis.WriteTimeout) * time.Millisecond,
 	})
+	err = RDB.Ping(context.Background()).Err()
+	if err != nil {
+		return err
+	}
 	return nil
 }
