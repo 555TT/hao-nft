@@ -47,12 +47,12 @@ func RegisterUserRoutes(c *gin.Context) {
 		response.Error(c, response.CodeInvalidParam, "Invalid captcha")
 		return
 	}
-	_, err = database.RDB.Del(c, captchaKey+req.Telephone).Result() // 删除验证码
+	err = database.RDB.Del(c, captchaKey+req.Telephone).Err()
 	if err != nil {
 		response.Error(c, response.CodeInternalErr, err.Error())
 		return
 	}
-	_, err = gorm.G[model.User](database.DB).Where("telephone = ?", req.Telephone).First(c)
+	_, err = gorm.G[model.User](database.DB).Where("telephone = ? and deleted = 0", req.Telephone).First(c)
 	// 检查用户是否已存在
 	if err == nil { // First、Take、Last 方法在没有找到记录时会返回 gorm.ErrRecordNotFound 错误
 		response.Error(c, response.CodeInvalidParam, "User already exists")
@@ -93,7 +93,11 @@ func SendCaptcha(c *gin.Context) {
 		return
 	}
 	// 将验证码存储在Redis中，设置过期时间为5分钟
-	database.RDB.Set(c, captchaKey+telephone, captcha.String(), time.Duration(5*time.Minute))
+	err = database.RDB.Set(c, captchaKey+telephone, captcha.String(), time.Duration(5*time.Minute)).Err()
+	if err != nil {
+		response.Error(c, response.CodeInternalErr, "Failed to store captcha")
+		return
+	}
 	// 发送验证码到用户的手机号码
 	err = api.SendSms(c, telephone, captcha.String())
 	if err != nil {

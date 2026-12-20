@@ -7,3 +7,6 @@ redis:
   addr: "192.168.18.66:6379"
   password: "123456"
   db: 0
+  dialTimeout: 3000 # 拨号超时，即建立连接的超时时间
+  readTimeout: 4000 # 读取超时，即从连接中读取数据的超时时间
+  writeTimeout: 5000 # 写入超时，即向连接中写入数据的超时时间

@@ -1,14 +1,16 @@
 package main
 
 import (
+	"fmt"
 	"hao-nft-common/database"
 	"hao-nft-user/internal/app"
 )
 
 func main() {
+
 	err := database.NewMySQL("./conf/conf.yaml")
 	if err != nil {
-		panic("db启动失败")
+		panic(fmt.Errorf("db启动失败: %w", err))
 	}
 	err = database.NewRedis("./conf/conf.yaml")
 	if err != nil {
