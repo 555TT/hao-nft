@@ -4,10 +4,18 @@ import (
 	"strconv"
 
 	"hao-nft-common/response"
+	"hao-nft-goods/internal/model"
 	"hao-nft-goods/internal/service"
 
 	"github.com/gin-gonic/gin"
 )
+
+type CollectionListReq struct {
+	State    model.CollectionState `form:"state" binding:"required,oneof=INIT SUCCEED REMOVED"`
+	Keyword  string                `form:"keyword" binding:"required"`
+	PageSize int                   `form:"pageSize" binding:"required"`
+	PageNum  int                   `form:"pageNum" binding:"required"`
+}
 
 func CollectionList(c *gin.Context) {
 	var req CollectionListReq
@@ -50,4 +58,12 @@ func CollectionInfo(c *gin.Context) {
 		return
 	}
 	response.Success(c, ConvertCollection(collection))
+}
+
+func HeldCollections(c *gin.Context) {
+	var req CollectionListReq
+	if err := c.ShouldBind(&req); err != nil {
+		response.Error(c, response.CodeInvalidParam, err.Error())
+		return
+	}
 }

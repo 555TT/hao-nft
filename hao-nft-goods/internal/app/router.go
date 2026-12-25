@@ -14,5 +14,6 @@ func NewServer() *gin.Engine {
 	collectionRouter := server.Group("/collection")
 	collectionRouter.GET("/list", handler.CollectionList)
 	collectionRouter.GET("/info", handler.CollectionInfo)
+	collectionRouter.GET("/held-collections", handler.CollectionInfo) // 用户持有的藏品
 	return server
 }
