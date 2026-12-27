@@ -7,12 +7,10 @@ import (
 )
 
 const (
-	CodeSuccess = 0
-	// 非0业务码，异常
+	CodeSuccess      = 0
 	CodeError        = -1
 	CodeInvalidParam = 4000
 	CodeInternalErr  = 5000
-	CodeNotLogin     = 4001
 )
 
 // Response 是接口统一的响应结构，Code 表示业务状态码。
