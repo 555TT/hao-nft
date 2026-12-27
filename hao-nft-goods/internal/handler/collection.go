@@ -62,17 +62,21 @@ func CollectionInfo(c *gin.Context) {
 	response.Success(c, ConvertCollection(collection))
 }
 
+type HeldCollectionListReq struct {
+	Keyword  string `form:"keyword" binding:"required"`
+	PageSize int    `form:"pageSize" binding:"required"`
+	PageNum  int    `form:"pageNum" binding:"required"`
+}
+
+// HeldCollections 是 用户持有藏品 接口的handler
 func HeldCollections(c *gin.Context) {
-	var req CollectionListReq
+	var req HeldCollectionListReq
 	if err := c.ShouldBind(&req); err != nil {
 		response.Error(c, response.CodeInvalidParam, err.Error())
 		return
 	}
-	loginToken := c.GetHeader("Authorization")
-	if loginToken == "" {
-		response.Error(c, response.CodeInvalidParam, "Authorization header is required")
-		return
-	}
+	service.GetUserHeldCollections(c, req.Keyword, req.PageNum, req.PageSize)
+
 }
 
 type CollectionListResp struct {

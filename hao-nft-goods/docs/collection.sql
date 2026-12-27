@@ -9,7 +9,7 @@ CREATE TABLE `collection` (
     `saleable_inventory` bigint unsigned DEFAULT NULL COMMENT '可销售库存',
     `identifier` varchar(128) DEFAULT NULL COMMENT '幂等号',
     `occupied_inventory` bigint unsigned DEFAULT NULL COMMENT '已占用库存',
-    `state` varchar(128) DEFAULT NULL COMMENT '状态',
+    `state` varchar(32) DEFAULT NULL COMMENT '状态',
     `sale_time` datetime DEFAULT NULL COMMENT '藏品发售时间',
     `sync_chain_time` datetime DEFAULT NULL COMMENT '藏品上链时间',
     `book_start_time` datetime DEFAULT NULL COMMENT '预约开始时间',
@@ -35,7 +35,7 @@ CREATE TABLE `held_collection` (
     `nft_id` varchar(256) DEFAULT NULL COMMENT 'NFT唯一编号',
     `pre_id` bigint unsigned DEFAULT NULL COMMENT '上一个持有人id',
     `user_id` bigint unsigned DEFAULT NULL COMMENT '持有人id',
-    `state` varchar(128) DEFAULT NULL COMMENT '状态',
+    `state` varchar(32) DEFAULT NULL COMMENT '状态',
     `tx_hash` varchar(256) DEFAULT NULL COMMENT '交易hash',
     `rarity` varchar(64) NULL COMMENT ' 稀有度',
     `sync_chain_time` datetime DEFAULT NULL COMMENT '藏品同步时间',
@@ -48,6 +48,7 @@ CREATE TABLE `held_collection` (
     `deleted` bigint unsigned DEFAULT NULL COMMENT '是否逻辑删除，0为未删除，非0为已删除',
     PRIMARY KEY (`id`)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '藏品持有表';
+
 INSERT INTO
     `collection` (
         `id`,
@@ -144,5 +145,96 @@ VALUES
         2,
         '2026-09-29 12:00:00',
         '2026-10-10 18:30:00',
+        0
+    );
+
+INSERT INTO
+    `held_collection` (
+        `collection_id`,
+        `name`,
+        `cover`,
+        `purchase_price`,
+        `reference_price`,
+        `serial_no`,
+        `nft_id`,
+        `pre_id`,
+        `user_id`,
+        `state`,
+        `tx_hash`,
+        `rarity`,
+        `sync_chain_time`,
+        `destroy_time`,
+        `lock_version`,
+        `biz_no`,
+        `biz_type`,
+        `created_at`,
+        `updated_at`,
+        `deleted`
+    )
+VALUES
+    (
+        1,
+        '数字山河',
+        'https://example.com/images/digital-landscape.jpg',
+        99.990000,
+        120.000000,
+        'DSH-0001',
+        'NFT-DSH-0001',
+        NULL,
+        1,
+        'SUCCEED',
+        '0x1111111111111111111111111111111111111111111111111111111111111111',
+        '稀有',
+        '2026-12-20 10:05:00',
+        NULL,
+        0,
+        'TEST-BIZ-0001',
+        'PURCHASE',
+        '2026-12-20 10:05:00',
+        '2026-12-20 10:05:00',
+        0
+    ),
+    (
+        1,
+        '数字山河',
+        'https://example.com/images/digital-landscape.jpg',
+        99.990000,
+        120.000000,
+        'DSH-0002',
+        'NFT-DSH-0002',
+        NULL,
+        2,
+        'SUCCEED',
+        '0x2222222222222222222222222222222222222222222222222222222222222222',
+        '普通',
+        '2026-12-20 10:06:00',
+        NULL,
+        0,
+        'TEST-BIZ-0002',
+        'PURCHASE',
+        '2026-12-20 10:06:00',
+        '2026-12-20 10:06:00',
+        0
+    ),
+    (
+        2,
+        '星辰之翼',
+        'https://example.com/images/star-wings.jpg',
+        188.500000,
+        200.000000,
+        'XCY-0001',
+        'NFT-XCY-0001',
+        NULL,
+        1,
+        'SUCCEED',
+        '0x3333333333333333333333333333333333333333333333333333333333333333',
+        '稀有',
+        '2026-12-25 10:10:00',
+        NULL,
+        0,
+        'TEST-BIZ-0003',
+        'PURCHASE',
+        '2026-12-25 10:10:00',
+        '2026-12-25 10:10:00',
         0
     );

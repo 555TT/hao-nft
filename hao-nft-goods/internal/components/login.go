@@ -17,7 +17,7 @@ func ValidationLogin(c *gin.Context) {
 	if loginToken == "" {
 		response.Error(c, response.CodeInvalidParam, "Authorization header is required")
 	}
-	_, err := database.RDB.Get(c, loginTokenKey+loginToken).Result()
+	userId, err := database.RDB.Get(c, loginTokenKey+loginToken).Result()
 	if err != nil {
 		if errors.Is(err, redis.Nil) {
 			response.Error(c, response.CodeNotLogin, "please login first")
@@ -25,4 +25,5 @@ func ValidationLogin(c *gin.Context) {
 			response.Error(c, response.CodeInternalErr, err.Error())
 		}
 	}
+	c.Set("userId", userId)
 }
