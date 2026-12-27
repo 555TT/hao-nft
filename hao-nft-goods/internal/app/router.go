@@ -1,6 +1,7 @@
 package app
 
 import (
+	"hao-nft-goods/internal/components"
 	"hao-nft-goods/internal/handler"
 
 	"github.com/gin-gonic/gin"
@@ -14,6 +15,6 @@ func NewServer() *gin.Engine {
 	collectionRouter := server.Group("/collection")
 	collectionRouter.GET("/list", handler.CollectionList)
 	collectionRouter.GET("/info", handler.CollectionInfo)
-	collectionRouter.GET("/held-collections", handler.CollectionInfo) // 用户持有的藏品
+	collectionRouter.GET("/held-collections", components.ValidationLogin, handler.HeldCollections) // 用户持有的藏品
 	return server
 }

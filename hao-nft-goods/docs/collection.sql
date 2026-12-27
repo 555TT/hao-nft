@@ -24,7 +24,30 @@ CREATE TABLE `collection` (
     PRIMARY KEY (`id`)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '藏品表';
 
--- 测试数据
+CREATE TABLE `held_collection` (
+    `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '主键ID（自增主键）',
+    `collection_id` bigint unsigned DEFAULT NULL COMMENT '藏品id',
+    `name` varchar(512) DEFAULT NULL COMMENT '藏品名称',
+    `cover` varchar(512) DEFAULT NULL COMMENT '藏品封面地址',
+    `purchase_price` decimal(20, 6) DEFAULT NULL COMMENT '购入价格',
+    `reference_price` decimal(20, 6) NULL COMMENT ' 参考价格',
+    `serial_no` varchar(256) DEFAULT NULL COMMENT '藏品编号',
+    `nft_id` varchar(256) DEFAULT NULL COMMENT 'NFT唯一编号',
+    `pre_id` bigint unsigned DEFAULT NULL COMMENT '上一个持有人id',
+    `user_id` bigint unsigned DEFAULT NULL COMMENT '持有人id',
+    `state` varchar(128) DEFAULT NULL COMMENT '状态',
+    `tx_hash` varchar(256) DEFAULT NULL COMMENT '交易hash',
+    `rarity` varchar(64) NULL COMMENT ' 稀有度',
+    `sync_chain_time` datetime DEFAULT NULL COMMENT '藏品同步时间',
+    `destroy_time` datetime DEFAULT NULL COMMENT '藏品销毁时间',
+    `lock_version` int DEFAULT NULL COMMENT '乐观锁版本号',
+    `biz_no` varchar(128) DEFAULT NULL COMMENT '业务单据号',
+    `biz_type` varchar(64) DEFAULT NULL COMMENT ' 业务类型',
+    `created_at` datetime NOT NULL COMMENT '创建时间',
+    `updated_at` datetime NOT NULL COMMENT '最后更新时间',
+    `deleted` bigint unsigned DEFAULT NULL COMMENT '是否逻辑删除，0为未删除，非0为已删除',
+    PRIMARY KEY (`id`)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '藏品持有表';
 INSERT INTO
     `collection` (
         `id`,
