@@ -32,19 +32,17 @@ func GetGoodsInfo(goods uint64) (collection model.Collection, err error) {
 	return
 }
 
-func GetUserHeldCollections(c *gin.Context, keywork string, pageNum, pageSize int) error {
+func GetUserHeldCollections(c *gin.Context, keywork string, state model.HeldCollectionState, pageNum, pageSize int) (heldCollections []model.HeldCollection, err error) {
 	userId, exists := c.Get("userId")
 	if !exists {
 		response.Error(c, response.CodeNotLogin, "please login first")
 	}
-	var heldCollections []model.HeldCollection
-	err := database.DB.Where("user_id = ? AND name = ?", userId, "%"+keywork+"%").
+	err = database.DB.Where("user_id = ? AND name like ? AND state = ?", userId, "%"+keywork+"%", state).
 		Limit(pageSize).
 		Offset((pageNum - 1) * pageSize).
-		Find(heldCollections).Error
+		Find(&heldCollections).Error
 	if err != nil {
-		return err
+		return nil, err
 	}
-	// todo vo待转换
-	return nil
+	return heldCollections, nil
 }

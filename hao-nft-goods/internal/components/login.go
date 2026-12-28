@@ -15,7 +15,9 @@ const loginTokenKey string = "user:token:"
 func ValidationLogin(c *gin.Context) {
 	loginToken := c.GetHeader("Authorization")
 	if loginToken == "" {
+		c.Abort()
 		response.Error(c, response.CodeInvalidParam, "Authorization header is required")
+		return
 	}
 	userId, err := database.RDB.Get(c, loginTokenKey+loginToken).Result()
 	if err != nil {
@@ -24,6 +26,8 @@ func ValidationLogin(c *gin.Context) {
 		} else {
 			response.Error(c, response.CodeInternalErr, err.Error())
 		}
+		c.Abort()
+		return
 	}
 	c.Set("userId", userId)
 }
