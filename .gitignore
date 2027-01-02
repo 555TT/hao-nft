@@ -35,5 +35,5 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 
-# Other files to ignore
-.codegraph/
+# other files
+.codegraph
