@@ -1,0 +1,4 @@
+sms:
+  base_url: "http://localhost:8081"
+  access_key: "qishuihao"
+  timeout: 3000
